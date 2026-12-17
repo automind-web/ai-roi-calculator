@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const calculate=require('./calculator.js');
+const s={"tasks":1000,"minutes":6,"automation":80,"review":10,"hourly":3000,"cash":50,"setup":300000,"recurring":30000};
+const a=calculate(s);
+assert.equal(a.hours,70); assert.equal(a.capacity,210000); assert.equal(a.monthly,75000); assert.equal(a.payback,4); assert.ok(Math.abs(a.roi-90.909090909)<1e-6);
+assert.equal(calculate({...s,review:100}).monthly,-90000);
+assert.equal(calculate({...s,setup:0,recurring:0}).roi,null);
+assert.equal(calculate({...s,automation:0,review:0}).payback,null);
+assert.throws(()=>calculate({...s,cash:101}));
+console.log('5 cases passed');
